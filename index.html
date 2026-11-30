@@ -399,9 +399,37 @@ input,select{background-color:rgba(12,42,115,.55)}
 .problem .verdict.bad{background:transparent;border-color:rgba(12,42,115,.3);color:var(--deep)}
 .problem .note-ill{color:#5B70A3}
 .problem .big-note{color:var(--deep);border-inline-start:3px solid var(--hi)}
+
+/* ===== Landing-page fixes: red DQ bar, red buttons, case-study cards ===== */
+:root{--red:#D92D20;--red-h:#B42318}
+.dq{background:var(--red);color:#fff;text-align:center;font:700 14px/1.35 'Schibsted Grotesk',system-ui,sans-serif;padding:8px 16px}
+[dir=rtl] .dq{font-family:'Segoe UI',Tahoma,system-ui,sans-serif}
+.btn.primary,.btn.primary:hover{color:#fff}
+.btn.primary{background:var(--red);border-color:#fff;box-shadow:0 0 0 0 transparent}
+.btn.primary:hover{background:var(--red-h);border-color:#fff}
+.results{margin-top:clamp(40px,6vw,64px)}
+.res-sub{margin-top:0;margin-bottom:22px}
+.cases{display:grid;gap:18px}
+@media (min-width:760px){.cases{grid-template-columns:1fr 1fr;gap:24px}}
+.case{background:var(--paper);color:var(--deep);border-radius:10px;padding:22px 22px 18px}
+.case-top{display:flex;justify-content:space-between;font-weight:700;font-size:12px;letter-spacing:.1em;padding-bottom:12px;border-bottom:1px solid rgba(12,42,115,.2)}
+.case-chip{display:inline-block;margin-top:14px;background:var(--hi);color:var(--deep);font-weight:700;font-size:11px;letter-spacing:.06em;padding:4px 9px;border-radius:2px}
+.case h3{color:var(--deep);font-size:clamp(34px,6vw,44px);line-height:1;margin-top:16px;max-width:9em}
+.case-date{font-size:13px;font-weight:700;color:#3A5596;margin-top:8px;padding-bottom:16px;border-bottom:2px solid var(--deep)}
+.case-metric{padding:14px 0;border-bottom:1px solid rgba(12,42,115,.15)}
+.case-metric .ml{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;color:#3A5596}
+.case-metric .mv{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.case-metric .mv b{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;font-size:30px;line-height:1.1;color:var(--deep);padding:0 4px}
+.case-metric .mv b.up{background:var(--hi);padding:2px 8px}
+.case-foot{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#3A5596;margin-top:14px;font-weight:700}
+.case-foot span:first-child{max-width:70%;font-weight:500}
+[dir=rtl] .case h3{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.3;font-size:clamp(26px,5vw,32px)}
+[dir=rtl] .case-top,[dir=rtl] .case-chip,[dir=rtl] .case-metric .ml{letter-spacing:0}
+[dir=rtl] .case-metric .mv b{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;font-size:22px;white-space:nowrap}
 </style>
 </head>
 <body>
+<div class="dq" role="note" data-i18n="dq">This isn't for you if your store does under SAR 1M a month, or if you want a guaranteed ROAS.</div>
 <main class="wrap">
 
   <header class="top">
@@ -415,13 +443,42 @@ input,select{background-color:rgba(12,42,115,.55)}
   <!-- 1. HOOK -->
   <section class="hero">
     <p class="tag" data-i18n="tag">For ecommerce brands doing SAR 1M+ per month</p>
-    <h1 data-i18n="h1" data-html>Your ROAS might look good while your business is <span class="hl">losing money.</span> We'll find out why before you scale.</h1>
+    <h1 data-i18n="h1" data-html>Your ROAS might look good while your business is <span class="hl">losing money.</span></h1>
     <p class="lead" data-i18n="lead">We find the gap between the numbers that look good and the numbers that actually make your business profitable, then build your acquisition strategy around it.</p>
     <div class="cta">
       <a class="btn primary" id="hero-cta" href="#fit" data-i18n="cta_hero">See If Your Brand Qualifies</a>
       <p class="micro" data-i18n="micro">Free profitability audit for qualified brands.</p>
     </div>
     <p class="wa-line"><span data-i18n="wa_pre">Prefer to talk first?</span> <a id="wa-direct" href="#" data-i18n="cta_wa">Message us on WhatsApp</a></p>
+  </section>
+
+  <!-- PROOF: two real case studies, straight under the hero -->
+  <section class="results" id="how-we-work">
+    <p class="k" data-i18n="k_res">Results</p>
+    <p class="sub res-sub" data-i18n="res_p">Two stores we scaled. Here is the context behind each result.</p>
+    <div class="cases">
+      <article class="case">
+        <div class="case-top"><span data-i18n="c1_k">CASE STUDY 01</span><span dir="ltr">01 / 02</span></div>
+        <span class="case-chip" data-i18n="c_chip">A CASE STUDY, NOT OUR STANDARD</span>
+        <h3 data-i18n="c1_h">One month. Sales doubled.</h3>
+        <p class="case-date" data-i18n="c1_d">December 2025 &rarr; January 2026</p>
+        <div class="case-metric"><span class="ml" data-i18n="c1_m1">MONTHLY GROSS SALES</span><div class="mv"><b data-i18n="c1_s0">SAR 178K</b><b class="up" data-i18n="c1_s1">SAR 366K</b></div></div>
+        <div class="case-metric"><span class="ml" data-i18n="c_m2">ORDERS</span><div class="mv"><b>1,336</b><b>3,155</b></div></div>
+        <div class="case-metric"><span class="ml" data-i18n="c_m3">CONVERSION RATE</span><div class="mv"><b>1.28%</b><b>1.48%</b></div></div>
+        <p class="case-foot"><span data-i18n="c1_f">Store analytics, all channels. Regular prices; no sale or occasion.</span><span>T AREA MEDIA</span></p>
+      </article>
+      <article class="case">
+        <div class="case-top"><span data-i18n="c2_k">CASE STUDY 02</span><span dir="ltr">02 / 02</span></div>
+        <span class="case-chip" data-i18n="c_chip2">A CASE STUDY, NOT OUR STANDARD</span>
+        <h3 data-i18n="c2_h">Two months. Sales more than doubled.</h3>
+        <p class="case-date" data-i18n="c2_d">April &rarr; June</p>
+        <div class="case-metric"><span class="ml" data-i18n="c2_m1">MONTHLY SALES</span><div class="mv"><b data-i18n="c2_s0">SAR 34K</b><b class="up" data-i18n="c2_s1">SAR 70K</b></div></div>
+        <div class="case-metric"><span class="ml" data-i18n="c_m22">ORDERS</span><div class="mv"><b>682</b><b>1,056</b></div></div>
+        <div class="case-metric"><span class="ml" data-i18n="c_m32">CONVERSION RATE</span><div class="mv"><b>2.61%</b><b>3.32%</b></div></div>
+        <p class="case-foot"><span data-i18n="c2_f">Store analytics, all channels.</span><span>T AREA MEDIA</span></p>
+      </article>
+    </div>
+    <p class="proof-s" data-i18n="proof_s" data-html>We share how we work on <a href="https://www.instagram.com/tareamedia/" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.tiktok.com/@tareamediaa" target="_blank" rel="noopener noreferrer">TikTok</a> and <a href="https://x.com/tareamedia" target="_blank" rel="noopener noreferrer">X</a>.</p>
   </section>
 
   <!-- 2 + 3. PAIN and the "aha" -->
@@ -522,20 +579,6 @@ input,select{background-color:rgba(12,42,115,.55)}
     <p class="callout" data-i18n="get_note">Your free profitability audit covers stages 01 and 02.</p>
   </section>
 
-  <!-- 8. CREDIBILITY, WITHOUT INVENTED PROOF -->
-  <!-- To add real client results later: replace the three .ex cards below with verified ones and remove the "Illustrative example" badges. -->
-  <section class="proof" id="how-we-work">
-    <p class="k" data-i18n="k_proof">See how we work</p>
-    <h2 data-i18n="proof_h">See how we think before you trust us with your budget.</h2>
-    <p class="sub" data-i18n="proof_p">Our approach comes from working hands on with ecommerce accounts and seeing where growth actually gets stuck. Instead of asking you to take our word for it, here are the checks we use to diagnose an account before deciding what to scale.</p>
-    <div class="exs">
-      <article class="ex"><span class="badge" data-i18n="badge">WHAT WE LOOK FOR</span><h3 data-i18n="ex1_t">Economics</h3><p data-i18n="ex1_d">A campaign shows 3.1X ROAS. The brand's break-even ROAS is 3.4X. Every order loses money while the dashboard looks fine.</p></article>
-      <article class="ex"><span class="badge" data-i18n="badge2">WHAT WE LOOK FOR</span><h3 data-i18n="ex2_t">Tracking</h3><p data-i18n="ex2_d">Meta reports 842 purchases in a week. The store recorded 671 orders. Until that gap is explained, every decision rests on the wrong number.</p></article>
-      <article class="ex"><span class="badge" data-i18n="badge3">WHAT WE LOOK FOR</span><h3 data-i18n="ex3_t">Conversion</h3><p data-i18n="ex3_d">Strong click-through, 40,000 product page visits, 380 orders. The ad did its job. The page didn't.</p></article>
-    </div>
-    <p class="proof-s" data-i18n="proof_s" data-html>We share how we work on <a href="https://www.instagram.com/tareamedia/" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.tiktok.com/@tareamediaa" target="_blank" rel="noopener noreferrer">TikTok</a> and <a href="https://x.com/tareamedia" target="_blank" rel="noopener noreferrer">X</a>.</p>
-  </section>
-
   <!-- 9. OBJECTIONS -->
   <section class="obj">
     <p class="k" data-i18n="k_obj">Before you apply</p>
@@ -627,19 +670,6 @@ input,select{background-color:rgba(12,42,115,.55)}
     </div>
   </section>
 
-  <!-- 13. PLATFORMS (capability, not the pitch) -->
-  <section class="plats">
-    <p class="k" data-i18n="k_plat">Channels</p>
-    <h2 class="plat-h" data-i18n="plat_h">We manage the acquisition channels that make sense for your business.</h2>
-    <p class="sub" data-i18n="plat_p">Strategy first. Platform second.</p>
-    <p class="chips-l" data-i18n="plat_l1">Ad channels</p>
-    <div class="logos" aria-label="Ad channels">
-      <span class="chip txt">Meta</span><span class="chip txt">TikTok</span><span class="chip txt">Snapchat</span><span class="chip txt">Google</span>
-    </div>
-    <p class="chips-l" data-i18n="plat_l2">Store platforms</p>
-    <div class="logos" aria-label="Supported store platforms"><a class="chip" href="https://www.shopify.com/sa" target="_blank" rel="noopener noreferrer" aria-label="Shopify (opens in a new tab)"><img src="logos/shopify.png" alt="Shopify" onerror="this.replaceWith(document.createTextNode(this.alt))"></a><a class="chip" href="https://salla.com/" target="_blank" rel="noopener noreferrer" aria-label="Salla (opens in a new tab)"><img src="logos/salla.svg" alt="Salla" onerror="this.replaceWith(document.createTextNode(this.alt))"></a><a class="chip" href="https://zid.sa/" target="_blank" rel="noopener noreferrer" aria-label="Zid (opens in a new tab)"><img src="logos/zid.svg" alt="Zid" onerror="this.replaceWith(document.createTextNode(this.alt))"></a></div>
-  </section>
-
   <!-- 14. FAQ (final objection clean-up) -->
   <section class="faq">
     <p class="k" data-i18n="k_faq">FAQ</p>
@@ -716,7 +746,7 @@ function track(ev){ try{ if(window.fbq) fbq('track', ev); }catch(_){} }
 var AR = {
   title: "T Area Media | إعلانات مدفوعة مبنية على نقطة التعادل عندك",
   tag: "للمتاجر الإلكترونية اللي مبيعاتها فوق مليون ريال شهرياً",
-  h1: "ممكن يطلع عائد إعلاناتك ممتاز، وبراندك <span class=\"hl\">يخسر فلوس.</span> بنعرف السبب قبل ما تكبّر.",
+  h1: "ممكن يطلع عائد إعلاناتك ممتاز، وبراندك <span class=\"hl\">يخسر فلوس.</span>",
   lead: "نلقى الفرق بين الأرقام اللي تبان حلوة والأرقام اللي فعلاً تخلي بزنسك رابح، وبعدها نبني استراتيجية اكتسابك حوله.",
   cta_hero: "اعرف إذا براندك مؤهل", cta_hero2: "اعرف إذا براندك مؤهل",
   micro: "مراجعة ربحية مجانية للبراندات المؤهلة.",
@@ -765,6 +795,18 @@ var AR = {
   g41: "إدارة الحملات", g42: "التحسين المستمر", g43: "تقارير الأداء", g44: "توصيات استراتيجية بخصوص الميزانية",
   get_note: "مراجعتك المجانية للربحية تغطي المرحلتين 01 و02.",
 
+  dq: "هذا العرض مو لك إذا مبيعات متجرك أقل من مليون ريال شهرياً، أو إذا تبي ضمان للعائد الإعلاني.",
+  k_res: "النتائج",
+  res_p: "متجرين كبّرناهم. وهنا السياق ورا كل نتيجة.",
+  c_chip: "حالة دراسية، مو معيارنا", c_chip2: "حالة دراسية، مو معيارنا",
+  c1_k: "حالة دراسية 01", c2_k: "حالة دراسية 02",
+  c1_h: "شهر واحد. المبيعات تضاعفت.", c1_d: "ديسمبر 2025 ← يناير 2026",
+  c1_m1: "إجمالي المبيعات الشهرية", c1_s0: "178 ألف ريال", c1_s1: "366 ألف ريال",
+  c_m2: "الطلبات", c_m3: "معدل التحويل", c_m22: "الطلبات", c_m32: "معدل التحويل",
+  c1_f: "إحصائيات المتجر، كل القنوات. بأسعار عادية، بدون تخفيضات أو مواسم.",
+  c2_h: "شهرين. المبيعات تضاعفت وزيادة.", c2_d: "أبريل ← يونيو",
+  c2_m1: "المبيعات الشهرية", c2_s0: "34 ألف ريال", c2_s1: "70 ألف ريال",
+  c2_f: "إحصائيات المتجر، كل القنوات.",
   k_proof: "شوف كيف نشتغل",
   proof_h: "شوف كيف نفكر قبل ما تأمّنا على ميزانيتك.",
   proof_p: "منهجنا جاي من الشغل المباشر على حسابات المتاجر الإلكترونية ومن مشاهدة وين يتعثر النمو فعلاً. وبدل ما نطلب منك تصدق كلامنا، هذي الفحوصات اللي نستخدمها لتشخيص أي حساب قبل ما نقرر وش نكبّر.",
