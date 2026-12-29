@@ -426,8 +426,59 @@ input,select{background-color:rgba(12,42,115,.55)}
 [dir=rtl] .case h3{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;line-height:1.3;font-size:clamp(26px,5vw,32px)}
 [dir=rtl] .case-top,[dir=rtl] .case-chip,[dir=rtl] .case-metric .ml{letter-spacing:0}
 [dir=rtl] .case-metric .mv b{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;font-size:22px;white-space:nowrap}
-</style>
-</head>
+
+/* ===== NEW: Trust badges (no client logos needed) ===== */
+.trust{margin-top:clamp(40px,6vw,64px)}
+.trust-grid{display:grid;gap:18px;margin-top:24px}
+@media (min-width:640px){.trust-grid{grid-template-columns:1fr 1fr 1fr}}
+@media (min-width:900px){.trust-grid{grid-template-columns:1fr 1fr 1fr 1.2fr}}
+.tbad{background:var(--paper);border:1px solid rgba(12,42,115,.16);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tbad .tbad-ico{width:40px;height:40px;stroke:var(--bp);fill:none;stroke-width:2.5}
+.tbad h4{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:18px;color:var(--deep);line-height:1.25}
+.tbad p{font-size:14px;color:#3A5596;line-height:1.5;margin:0}
+.tbad .tbad-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.tbad .tchip{font-size:12px;font-weight:700;color:var(--deep);background:rgba(18,57,154,.08);padding:4px 10px;border-radius:99px}
+
+/* ===== NEW: Growth Autopsy content section ===== */
+.autopsy{margin-top:clamp(48px,7vw,80px);background:var(--paper);border-radius:18px;padding:clamp(28px,5vw,64px);border:1px solid rgba(12,42,115,.16)}
+.autopsy .k{color:var(--bp)}
+.autopsy .k::before{background:var(--bp)}
+.autopsy h2{color:var(--deep)}
+.autopsy .sub{color:#3A5596}
+.autopsy-body{display:grid;gap:28px;margin-top:28px}
+@media (min-width:800px){.autopsy-body{grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}}
+.autopsy-visual{background:var(--deep);border-radius:12px;padding:28px;color:var(--paper);position:relative;overflow:hidden}
+.autopsy-visual::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,212,71,.12),transparent 60%);pointer-events:none}
+.autopsy-visual .av-head{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--hi);margin-bottom:20px}
+.av-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.av-card{background:rgba(244,248,255,.06);border:1px solid rgba(207,224,255,.2);border-radius:8px;padding:14px}
+.av-card b{display:block;font-size:20px;color:var(--paper);font-weight:700}
+.av-card span{font-size:12px;color:var(--body);display:block;margin-top:2px}
+.av-num{font-family:'Schibsted Grotesk',sans-serif;font-weight:700;font-size:48px;color:var(--hi);line-height:1}
+.autopsy-cta{background:var(--deep);border-radius:12px;padding:26px}
+.autopsy-cta h3{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:22px;color:var(--paper);margin:0 0 12px}
+.autopsy-cta p{color:var(--body);font-size:15px;line-height:1.6;margin:0 0 18px}
+.autopsy-cta .btn{width:100%;margin-bottom:10px}
+.autopsy-cta .btn.secondary{background:transparent;color:var(--paper);border:1px solid var(--line)}
+.autopsy-cta .btn.secondary:hover{background:rgba(244,248,255,.08)}
+.autopsy-note{font-size:13px;color:var(--body);margin-top:12px;text-align:center}
+
+/* ===== NEW: Calendly booking modal ===== */
+.modal-overlay{position:fixed;inset:0;background:rgba(11,23,54,.72);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.on{display:flex}
+.modal{background:var(--paper);border-radius:14px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:32px 28px;position:relative}
+.modal h3{font-family:'Schibsted Grotesk',system-ui,sans-serif;font-weight:700;font-size:24px;color:var(--deep);margin:0 0 8px}
+.modal p{color:#3A5596;font-size:15px;line-height:1.6;margin:0 0 20px}
+.modal .close-x{position:absolute;top:16px;right:16px;background:none;border:0;font-size:28px;cursor:pointer;color:var(--body);line-height:1}
+.modal .close-x:hover{color:var(--deep)}
+.cal-embed{width:100%;height:520px;border:0;border-radius:8px;background:#fff}
+.modal .cal-fallback{display:none;text-align:center;padding:20px}
+.modal .cal-fallback .btn{width:100%}
+.modal .cal-fallback p{margin-bottom:16px}
+@media (max-width:520px){.modal{padding:24px 18px}.cal-embed{height:480px}}
+
+/* bottleneck field styling */
+.bottleneck-hint{font-size:13px;color:var(--body);font-weight:500;margin-top:6px}
 <body>
 <div class="dq" role="note" data-i18n="dq">This isn't for you if your store does under SAR 1M a month, or if you want a guaranteed ROAS.</div>
 <main class="wrap">
@@ -479,6 +530,53 @@ input,select{background-color:rgba(12,42,115,.55)}
       </article>
     </div>
     <p class="proof-s" data-i18n="proof_s" data-html>We share how we work on <a href="https://www.instagram.com/tareamedia/" target="_blank" rel="noopener noreferrer">Instagram</a>, <a href="https://www.tiktok.com/@tareamediaa" target="_blank" rel="noopener noreferrer">TikTok</a> and <a href="https://x.com/tareamedia" target="_blank" rel="noopener noreferrer">X</a>.</p>
+  </section>
+
+  <!-- TRUST BADGES: platforms, channels, GCC coverage — no client logos needed -->
+  <section class="trust">
+    <p class="k" data-i18n="trust_k">Built for GCC ecommerce</p>
+    <div class="trust-grid">
+      <div class="tbad">
+        <svg class="tbad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <h4 data-i18n="trust_t1">Platforms we work on</h4>
+        <p data-i18n="trust_p1">Tracking-ready stores on the platforms that dominate GCC commerce.</p>
+        <div class="tbad-row">
+          <span class="tchip">Shopify</span>
+          <span class="tchip">Salla</span>
+          <span class="tchip">Zid</span>
+        </div>
+      </div>
+      <div class="tbad">
+        <svg class="tbad-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <h4 data-i18n="trust_t2">Channels we manage</h4>
+        <p data-i18n="trust_p2">Paid acquisition across the platforms where GCC shoppers discover brands.</p>
+        <div class="tbad-row">
+          <span class="tchip">Meta</span>
+          <span class="tchip">TikTok</span>
+          <span class="tchip">Snapchat</span>
+          <span class="tchip">Google</span>
+        </div>
+      </div>
+      <div class="tbad">
+        <svg class="tbad-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <h4 data-i18n="trust_t3">Markets we serve</h4>
+        <p data-i18n="trust_p3">Deep experience scaling brands across the Gulf, with local payment and shipping nuances built in.</p>
+        <div class="tbad-row">
+          <span class="tchip">KSA</span>
+          <span class="tchip">UAE</span>
+          <span class="tchip">GCC</span>
+        </div>
+      </div>
+      <div class="tbad">
+        <svg class="tbad-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h4 data-i18n="trust_t4">How we work</h4>
+        <p data-i18n="trust_p4">No lock-in contracts. You keep ownership of your ad accounts and data at all times.</p>
+        <div class="tbad-row">
+          <span class="tchip" data-i18n="trust_c1">No long-term lock-in</span>
+          <span class="tchip" data-i18n="trust_c2">You own the data</span>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- 2 + 3. PAIN and the "aha" -->
@@ -630,6 +728,7 @@ input,select{background-color:rgba(12,42,115,.55)}
           <li data-i18n="n2">If you're a fit, we reply on WhatsApp and book a short call about your numbers and goals.</li>
           <li data-i18n="n3">Your free profitability audit follows, usually within 2 to 3 days after the call.</li>
         </ol>
+        <p class="sub" data-i18n="form_call_note" style="margin-top:18px">The call is 20 minutes. No pitch — just diagnosis.</p>
       </div>
       <div class="fpanel">
         <form id="fit-form" novalidate>
@@ -662,6 +761,18 @@ input,select{background-color:rgba(12,42,115,.55)}
               <option data-i18n="s4">SAR 200K to 400K</option>
               <option data-i18n="s5">SAR 400K+</option>
             </select></div>
+          <div class="full"><label for="bottleneck"><span data-i18n="l_bottleneck">What's the biggest bottleneck right now?</span> <span class="req" aria-hidden="true">*</span></label>
+            <select id="bottleneck" name="bottleneck" required>
+              <option value="" data-i18n="o_choose_b">Choose one</option>
+              <option data-i18n="bn1">Not enough traffic / sales volume</option>
+              <option data-i18n="bn2">Traffic is there but conversion is low</option>
+              <option data-i18n="bn3">ROAS looks good but I'm not sure if I'm profitable</option>
+              <option data-i18n="bn4">Creative / ad fatigue</option>
+              <option data-i18n="bn5">Tracking / data isn't reliable</option>
+              <option data-i18n="bn6">Scaling is stuck — can't grow past a certain point</option>
+              <option data-i18n="bn7">Not sure — need a full diagnosis</option>
+            </select>
+            <p class="bottleneck-hint" data-i18n="bn_hint">This helps us prepare the right questions for the call.</p></div>
           <p class="err full" id="err" role="alert"></p>
           <button class="btn primary full" type="submit" data-i18n="send">See If My Brand Qualifies</button>
         </form>
@@ -702,6 +813,33 @@ input,select{background-color:rgba(12,42,115,.55)}
     </div>
   </section>
 
+  <!-- GROWTH AUTOPSY: content tier entry point (low-friction) -->
+  <section class="autopsy">
+    <p class="k" data-i18n="auto_k">Free resources</p>
+    <h2 data-i18n="auto_h">See the method in action.</h2>
+    <p class="sub" data-i18n="auto_p">We break down real brands the same way we'd look at yours: funnel, social, ads, and where the money is actually leaking. No fluff — just the numbers.</p>
+    <div class="autopsy-body">
+      <div class="autopsy-visual">
+        <div class="av-head"><span data-i18n="auto_badge">BREAKDOWN</span><span data-i18n="auto_brand">THE GIVING MOVEMENT</span></div>
+        <div class="av-grid">
+          <div class="av-card"><b data-i18n="auto_c1">SAR 510</b><span data-i18n="auto_c1l">Blended AOV</span></div>
+          <div class="av-card"><b data-i18n="auto_c2">~600K</b><span data-i18n="auto_c2l">Monthly visits</span></div>
+          <div class="av-card"><b data-i18n="auto_c3">72.5K</b><span data-i18n="auto_c3l">TikTok followers</span></div>
+          <div class="av-card"><b data-i18n="auto_c4">3</b><span data-i18n="auto_c4l">Growth gaps found</span></div>
+        </div>
+        <p class="av-num" style="margin-top:20px">→</p>
+        <p style="font-size:14px;color:var(--body);margin:12px 0 0" data-i18n="auto_vnote">Revenue proxy: visits × 2% × SAR 510 AOV</p>
+      </div>
+      <div class="autopsy-cta">
+        <h3 data-i18n="auto_cta_h">Get the Growth Autopsy Template</h3>
+        <p data-i18n="auto_cta_p">The same 8-panel framework we use to diagnose brands. Fill it in for your store and you'll see your own bottlenecks — before we ever talk about ads.</p>
+        <a class="btn primary" id="auto-download" href="#" data-i18n="auto_dl">Download the free template (PDF)</a>
+        <a class="btn secondary" id="auto-watch" href="#" target="_blank" rel="noopener noreferrer" data-i18n="auto_watch">Watch the full breakdown video</a>
+        <p class="autopsy-note" data-i18n="auto_note">Free. No email required. Built for ecommerce founders doing 1M+ SAR/month.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 15. FINAL CTA -->
   <section class="final-wrap">
     <div class="final" id="final">
@@ -720,6 +858,23 @@ input,select{background-color:rgba(12,42,115,.55)}
   </nav>
 </main>
 
+<!-- Calendly booking modal -->
+<div class="modal-overlay" id="cal-modal" role="dialog" aria-modal="true" aria-labelledby="cal-title">
+  <div class="modal">
+    <button class="close-x" id="cal-close" aria-label="Close">&times;</button>
+    <h3 id="cal-title" data-i18n="cal_title">Book your free profitability audit call</h3>
+    <p data-i18n="cal_p">Pick a time that works. We'll review your answers before the call and come prepared with what to look at first. It's 20 minutes — no pitch, just diagnosis.</p>
+    <div id="cal-embed-wrap">
+      <!-- Calendly inline widget will be injected here -->
+      <div id="cal-embed"></div>
+    </div>
+    <div class="cal-fallback" id="cal-fallback">
+      <p data-i18n="cal_fb_p">Can't find a time? Message us directly.</p>
+      <a class="btn primary" id="cal-wa-btn" href="#" data-i18n="cal_fb_btn">Message us on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
 <div class="sticky" id="sticky" aria-hidden="true"><a class="btn primary" href="#fit" tabindex="-1" data-i18n="cta_hero2">See If Your Brand Qualifies</a></div>
 
 <script>
@@ -732,6 +887,10 @@ var WHATSAPP_NUMBER = "201147092557";
 // 2) Meta Pixel ID: paste it between the quotes to turn tracking on (Events Manager > Data sources).
 //    Leave empty and nothing loads.
 var PIXEL_ID = "1580253189876559";
+
+// 3) Calendly: paste your Calendly event URL below (e.g. https://calendly.com/yourname/30min).
+//    Leave empty to disable Calendly — form will fall back to WhatsApp.
+var CALENDLY_URL = "https://calendly.com/tareamediainfo/30min";
 
 // ---- Meta Pixel (only loads if PIXEL_ID is set) ----
 (function(){
@@ -816,6 +975,53 @@ var AR = {
   ex3_t: "التحويل", ex3_d: "نسبة نقر قوية، و40,000 زيارة لصفحة المنتج، و380 طلب. الإعلان سوّى شغله. والصفحة لا.",
   proof_s: "نشارك طريقة شغلنا على <a href=\"https://www.instagram.com/tareamedia/\" target=\"_blank\" rel=\"noopener noreferrer\">انستقرام</a> و<a href=\"https://www.tiktok.com/@tareamediaa\" target=\"_blank\" rel=\"noopener noreferrer\">تيك توك</a> و<a href=\"https://x.com/tareamedia\" target=\"_blank\" rel=\"noopener noreferrer\">إكس</a>.",
 
+  trust_k: "مبنين لتجارة الخليج الإلكترونية",
+  trust_t1: "المنصات اللي نشتغل عليها",
+  trust_p1: "متاجر جاهزة للتتبع على المنصات اللي تسيطر على التجارة في الخليج.",
+  trust_t2: "القنوات اللي نديرها",
+  trust_p2: "اكتساب مدفوع على المنصات اللي يكتشف فيها المتسوقون في الخليج البراندات.",
+  trust_t3: "الأسواق اللي نخدمها",
+  trust_p3: "خبرة عميقة في تكبير البراندات في الخليج، مع دمج تفاصيل الدفع والشحن المحلية.",
+  trust_c1: "بلا عقد طويل الأمد",
+  trust_c2: "أنت تملك البيانات",
+
+  auto_k: "موارد مجانية",
+  auto_h: "شوف المنهجية على أرض الواقع.",
+  auto_p: "نحلل براندات حقيقية بنفس الطريقة اللي نراجعك عليها: الدالّة، التواصل الاجتماعي، الإعلانات، وين يتسرب المال فعلاً. بلا حشو — الأرقام بس.",
+  auto_badge: "تحليل",
+  auto_brand: "ذا غيفينغ موفمنت",
+  auto_c1: "510 ريال",
+  auto_c1l: "متوسط قيمة الطلب",
+  auto_c2: "~600 ألف",
+  auto_c2l: "زيارات شهرية",
+  auto_c3: "72.5 ألف",
+  auto_c3l: "متابعون على تيك توك",
+  auto_c4: "3",
+  auto_c4l: "فجوات نمو اكتُشفت",
+  auto_vnote: "تقديـر الإيرادات: الزيارات × 2% × 510 ريال متوسط الطلب",
+  auto_cta_h: "احصل على قالب تحليل النمو",
+  auto_cta_p: "نفس الإطار المكوّن من 8 أقسام اللي نستخدمه لتشخيص البراندات. املأه لمتجرك وشوف العوائق عندك — قبل ما نتكلم عن الإعلانات أصلاً.",
+  auto_dl: "حمّل القالب المجاني (PDF)",
+  auto_watch: "شاهد فيديو التحليل الكامل",
+  auto_note: "مجاني. بلا بريد إلكتروني. مبنّي لأصحاب المتاجر الإلكترونية اللي مبيعاتهم 1M+ ريال شهرياً.",
+
+  cal_title: "حدّد مكالمة المراجعة المجانية للربحية",
+  cal_p: "اختر وقت يناسبك. بنراجع إجاباتك قبل المكالمة ونجي وراحتنا جاهزة بشو بنشوف أول. المكالمة 20 دقيقة — بلا عرض، تشخيص بس.",
+  cal_fb_p: "ما لقيت وقت مناسب؟ راسلنا مباشرة.",
+  cal_fb_btn: "راسلنا على واتساب",
+
+  l_bottleneck: "وش أكبر عائق تواجهه الآن؟",
+  bn1: "ما فيه شغل كافٍ / حجم مبيعات",
+  bn2: "الشغل موجود لكن التحويل منخفض",
+  bn3: "العائد الإعلاني يبدو جيد لكن ما أدري إذا كنت رابح",
+  bn4: "التصاميم الإعلانية / إرهاق الإعلانات",
+  bn5: "التتبع / البيانات مو موثوق",
+  bn6: "التكبير عالق — ما أقدر أزيد فوق نقطة معينة",
+  bn7: "ما أدري — نحتاج تشخيص كامل",
+  bn_hint: "هذا يساعدنا نجهز الأسئلة المناسبة للمكالمة.",
+
+  err_bn: "فضلاً أضف رابط متجرك، وسوقك الرئيسي، وأكبر عائق تواجهه.",
+
   k_obj: "قبل لا تقدّم",
   obj_h: "قبل لا تقدّم، غالباً عندك كم سؤال.",
   oq1: "«عندنا ميديا باير داخل الشركة.»",
@@ -849,6 +1055,7 @@ var AR = {
   n1: "نراجع إجاباتك.",
   n2: "إذا كنا مناسبين، نرد عليك على واتساب ونحدد مكالمة قصيرة عن أرقامك وأهدافك.",
   n3: "بعدها تصلك مراجعتك المجانية للربحية، غالباً خلال يومين إلى 3 أيام بعد المكالمة.",
+  form_call_note: "المكالمة 20 دقيقة. بلا عرض — تشخيص بس.",
   l_name: "اسمك", p_name: "الاسم الأول يكفي",
   l_store: "رابط المتجر",
   l_platform: "منصة المتجر",
@@ -982,16 +1189,106 @@ document.getElementById("sales").addEventListener("change", function(){
   document.getElementById("sales-hint").hidden = (this.selectedIndex !== 1);
 });
 
+// ---- Calendly modal control ----
+var calModal = document.getElementById("cal-modal");
+var calEmbed = document.getElementById("cal-embed");
+var calFallback = document.getElementById("cal-fallback");
+var calEmbedWrap = document.getElementById("cal-embed-wrap");
+var calOpen = false;
+
+function openCalModal(){
+  if(!calModal) return;
+  calModal.classList.add("on");
+  calOpen = true;
+  document.body.style.overflow = "hidden";
+  // Show/hide fallback based on whether Calendly URL is configured
+  if(CALENDLY_URL){
+    calEmbedWrap.style.display = "block";
+    calFallback.style.display = "none";
+    // Load Calendly script once, then init widget
+    if(!document.getElementById("calendly-widget")){
+      var s = document.createElement("script");
+      s.id = "calendly-widget";
+      s.type = "text/javascript";
+      s.async = true;
+      s.src = "https://assets.calendly.com/assets/external/widget.js";
+      s.onload = function(){ initCalWidget(); };
+      document.head.appendChild(s);
+    } else {
+      initCalWidget();
+    }
+  } else {
+    calEmbedWrap.style.display = "none";
+    calFallback.style.display = "block";
+  }
+}
+function initCalWidget(){
+  if(typeof Calendly === "undefined" || !calEmbed) return;
+  calEmbed.innerHTML = "";
+  var w = document.createElement("div");
+  w.className = "calendly-inline-widget";
+  w.style.minWidth = "320px";
+  w.style.minHeight = "520px";
+  w.setAttribute("data-url", CALENDLY_URL);
+  calEmbed.appendChild(w);
+  Calendly.initWidget(w);
+}
+function closeCalModal(){
+  if(!calModal) return;
+  calModal.classList.remove("on");
+  calOpen = false;
+  document.body.style.overflow = "";
+}
+document.getElementById("cal-close").addEventListener("click", closeCalModal);
+calModal.addEventListener("click", function(e){ if(e.target === calModal) closeCalModal(); });
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && calOpen) closeCalModal(); });
+
+// WhatsApp fallback inside modal
+document.getElementById("cal-wa-btn").addEventListener("click", function(e){
+  e.preventDefault();
+  var rf = getRef(); go(MSG[lang].direct + (rf ? "\n\nRef: " + rf : ""), "Contact");
+});
+
+// ---- Growth Autopsy links ----
+// Paste your PDF download URL and video URL below. Leave empty to disable that button.
+var AUTO_PDF_URL = "/the-growth-autopsy-template.pdf";   // uploaded to site root
+var AUTO_VIDEO_URL = ""; // video not published yet — button hidden until you add URL
+
+var autoDl = document.getElementById("auto-download");
+var autoWatch = document.getElementById("auto-watch");
+if(autoDl){
+  if(AUTO_PDF_URL){
+    autoDl.href = AUTO_PDF_URL;
+    autoDl.setAttribute("download", "");
+    autoDl.addEventListener("click", function(){ track("DownloadTemplate"); });
+  } else {
+    autoDl.style.display = "none";
+  }
+}
+if(autoWatch){
+  if(AUTO_VIDEO_URL){
+    autoWatch.href = AUTO_VIDEO_URL;
+    autoWatch.addEventListener("click", function(){ track("WatchVideo"); });
+  } else {
+    autoWatch.style.display = "none";
+  }
+}
+
 document.getElementById("fit-form").addEventListener("submit", function(e){
   e.preventDefault();
   var err = document.getElementById("err"), m = MSG[lang];
   var store = document.getElementById("store").value.trim(), market = document.getElementById("market").value.trim();
-  if(!store || !market){
-    err.textContent = m.err;
-    (!store ? document.getElementById("store") : document.getElementById("market")).focus();
+  var bottleneck = document.getElementById("bottleneck").value;
+  if(!store || !market || !bottleneck){
+    err.textContent = m.err_bn;
+    if(!store) document.getElementById("store").focus();
+    else if(!market) document.getElementById("market").focus();
+    else document.getElementById("bottleneck").focus();
     return;
   }
   err.textContent = "";
+  track("Lead");
+  // Build WhatsApp message with bottleneck answer
   var lines = [m.intro, ""];
   if(document.getElementById("name").value.trim()) lines.push(m.name + ": " + document.getElementById("name").value.trim());
   lines.push(m.store + ": " + store);
@@ -999,8 +1296,18 @@ document.getElementById("fit-form").addEventListener("submit", function(e){
   lines.push(m.market + ": " + market);
   if(document.getElementById("sales").value) lines.push(m.sales + ": " + document.getElementById("sales").value);
   if(document.getElementById("spend").value) lines.push(m.spend + ": " + document.getElementById("spend").value);
+  lines.push(m.bottleneck + ": " + bottleneck);
   var rf = getRef(); if(rf) lines.push("", "Ref: " + rf);
-  go(lines.join("\n"), "Lead");
+
+  // If Calendly is configured, open the booking modal instead of going straight to WhatsApp
+  if(CALENDLY_URL){
+    openCalModal();
+    // Still send the WhatsApp message after booking (user can message after the call too)
+    setTimeout(function(){ go(lines.join("\n"), "Lead"); }, 1200);
+  } else {
+    // No Calendly — go straight to WhatsApp
+    go(lines.join("\n"), "Lead");
+  }
 });
 
 // ---- Mobile sticky CTA: shows once the hero button has scrolled away, hides near the form and final CTA ----
